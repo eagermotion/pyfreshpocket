@@ -36,6 +36,22 @@ void leading_zeros() {
     (void)zeros;
 }
 
+void gcd_triple() {
+    int a = 24, b = 36, c = 60;
+    int g = a;
+    for (int d = g; d >= 1; --d) {
+        if (a % d == 0 && b % d == 0 && c % d == 0) { g = d; break; }
+    }
+    (void)g;
+}
+
+void average_values() {
+    int values[3] = {12, 18, 24};
+    int total = values[0] + values[1] + values[2];
+    int average = total / 3;
+    (void)average;
+}
+
 extern "C" int mellow_thorn();
 extern "C" void cedar_harbor();
 extern "C" void gentle_beacon();
@@ -47,10 +63,13 @@ int main() {
     max_of_two();
     fibonacci_sum();
     leading_zeros();
+    gcd_triple();
+    average_values();
     cedar_harbor();
     gentle_beacon();
     swift_canyon();
     quiet_meadow();
+    return mellow_thorn();
     return mellow_thorn();
     return mellow_thorn();
     return mellow_thorn();
