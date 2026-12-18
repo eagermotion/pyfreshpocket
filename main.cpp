@@ -24,13 +24,6 @@ void leading_zeros() {
     (void)zeros;
 }
 
-void average_values() {
-    int values[3] = {12, 18, 24};
-    int total = values[0] + values[1] + values[2];
-    int average = total / 3;
-    (void)average;
-}
-
 extern "C" int mellow_thorn();
 extern "C" void cedar_harbor();
 extern "C" void gentle_beacon();
@@ -41,11 +34,11 @@ int main() {
     center_digit();
     max_of_two();
     leading_zeros();
-    average_values();
     cedar_harbor();
     gentle_beacon();
     swift_canyon();
     quiet_meadow();
+    return mellow_thorn();
     return mellow_thorn();
     return mellow_thorn();
     return mellow_thorn();
