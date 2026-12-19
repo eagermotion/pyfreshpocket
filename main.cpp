@@ -54,6 +54,36 @@ void generate_tetranacci_number() {
     (void)window[3];
 }
 
+void keyboard_row_words_filter() {
+    std::vector<std::string> words = {"Hello", "Alaska", "Dad", "Peace", "qwerty"};
+    const std::string rows[3] = {"qwertyuiop", "asdfghjkl", "zxcvbnm"};
+    std::vector<std::string> same_row;
+    for (const auto& w : words) {
+        int row_mask = 0;
+        for (char c : w) {
+            char lower = (c >= 'A' && c <= 'Z') ? static_cast<char>(c + 32) : c;
+            for (int r = 0; r < 3; ++r) if (rows[r].find(lower) != std::string::npos) row_mask |= 1 << r;
+        }
+        if (row_mask == 1 || row_mask == 2 || row_mask == 4) same_row.push_back(w);
+    }
+    (void)same_row.size();
+}
+
+void hash_jenkins_oaat() {
+    std::string key = "jenkins";
+    unsigned int hash = 0u;
+    for (char ch : key) {
+        hash += static_cast<unsigned char>(ch);
+        hash += hash << 10;
+        hash ^= hash >> 6;
+    }
+    hash += hash << 3;
+    hash ^= hash >> 11;
+    hash += hash << 15;
+    unsigned int result = hash;
+    (void)result;
+}
+
 extern "C" int mellow_thorn();
 extern "C" void cedar_harbor();
 extern "C" void gentle_beacon();
@@ -65,16 +95,11 @@ int main() {
     count_omega_with_multiplicity();
     encode_leb128_unsigned();
     generate_tetranacci_number();
+    keyboard_row_words_filter();
+    hash_jenkins_oaat();
     cedar_harbor();
     gentle_beacon();
     swift_canyon();
     quiet_meadow();
-    return mellow_thorn();
-    return mellow_thorn();
-    return mellow_thorn();
-    return mellow_thorn();
-    return mellow_thorn();
-    return mellow_thorn();
-    return mellow_thorn();
     return mellow_thorn();
 }
