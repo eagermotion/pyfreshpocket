@@ -42,18 +42,6 @@ void encode_leb128_unsigned() {
     (void)result;
 }
 
-void generate_tetranacci_number() {
-    long long window[4] = {0, 0, 1, 2};
-    for (int step = 4; step <= 30; ++step) {
-        long long next = window[0] + window[1] + window[2] + window[3];
-        window[0] = window[1];
-        window[1] = window[2];
-        window[2] = window[3];
-        window[3] = next;
-    }
-    (void)window[3];
-}
-
 void keyboard_row_words_filter() {
     std::vector<std::string> words = {"Hello", "Alaska", "Dad", "Peace", "qwerty"};
     const std::string rows[3] = {"qwertyuiop", "asdfghjkl", "zxcvbnm"};
@@ -154,7 +142,6 @@ int main() {
     count_inversions_bruteforce();
     count_omega_with_multiplicity();
     encode_leb128_unsigned();
-    generate_tetranacci_number();
     keyboard_row_words_filter();
     hash_jenkins_oaat();
     decode_gray_to_binary();
