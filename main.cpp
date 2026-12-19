@@ -84,6 +84,34 @@ void hash_jenkins_oaat() {
     (void)result;
 }
 
+void decode_gray_to_binary() {
+    unsigned int gray = 0x2Au;
+    unsigned int binary = gray;
+    for (unsigned int shift = 1u; shift < 32u; shift <<= 1) {
+        binary ^= binary >> shift;
+    }
+    unsigned int check = binary ^ (binary >> 1);
+    bool round_trip = check == gray;
+    unsigned int result = binary;
+    (void)round_trip;
+    (void)result;
+}
+
+void compute_fletcher32_checksum() {
+    std::string data = "abcdef";
+    unsigned int sum1 = 0u, sum2 = 0u;
+    for (std::size_t i = 0; i < data.size(); i += 2) {
+        unsigned int word = static_cast<unsigned char>(data[i]);
+        if (i + 1 < data.size()) {
+            word |= static_cast<unsigned int>(static_cast<unsigned char>(data[i + 1])) << 8;
+        }
+        sum1 = (sum1 + word) % 65535u;
+        sum2 = (sum2 + sum1) % 65535u;
+    }
+    unsigned int result = (sum2 << 16) | sum1;
+    (void)result;
+}
+
 extern "C" int mellow_thorn();
 extern "C" void cedar_harbor();
 extern "C" void gentle_beacon();
@@ -97,6 +125,8 @@ int main() {
     generate_tetranacci_number();
     keyboard_row_words_filter();
     hash_jenkins_oaat();
+    decode_gray_to_binary();
+    compute_fletcher32_checksum();
     cedar_harbor();
     gentle_beacon();
     swift_canyon();
