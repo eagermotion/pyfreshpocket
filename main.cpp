@@ -112,6 +112,38 @@ void compute_fletcher32_checksum() {
     (void)result;
 }
 
+void compute_population_variance() {
+    std::vector<double> xs = {2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0};
+    double mean = 0.0;
+    for (double x : xs) mean += x;
+    mean /= static_cast<double>(xs.size());
+    double sq = 0.0;
+    for (double x : xs) sq += (x - mean) * (x - mean);
+    double variance = sq / static_cast<double>(xs.size());
+    (void)variance;
+}
+
+void evolve_rule_thirty() {
+    const int width = 21;
+    std::vector<int> cells(width, 0);
+    cells[width / 2] = 1;
+    int generations = 12;
+    int total_alive = 0;
+    for (int g = 0; g < generations; ++g) {
+        std::vector<int> next(width, 0);
+        for (int i = 0; i < width; ++i) {
+            int left = i > 0 ? cells[i - 1] : 0;
+            int right = i + 1 < width ? cells[i + 1] : 0;
+            int pattern = (left << 2) | (cells[i] << 1) | right;
+            next[i] = (30 >> pattern) & 1;
+        }
+        cells = next;
+        for (int v : cells) total_alive += v;
+    }
+    int result = total_alive;
+    (void)result;
+}
+
 extern "C" int mellow_thorn();
 extern "C" void cedar_harbor();
 extern "C" void gentle_beacon();
@@ -127,6 +159,8 @@ int main() {
     hash_jenkins_oaat();
     decode_gray_to_binary();
     compute_fletcher32_checksum();
+    compute_population_variance();
+    evolve_rule_thirty();
     cedar_harbor();
     gentle_beacon();
     swift_canyon();
